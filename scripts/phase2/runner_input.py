@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 from typing import Literal, override
 
+from connectors.cctv.adapter import CctvFixtureAdapter
+from connectors.nas.adapter import NasFixtureAdapter
 from connectors.redfish.adapter import RedfishFixtureAdapter
 from connectors.snmp.adapter import SNMPv3FixtureAdapter
 from contracts.python.dcim_contracts.disposition import JsonValue
@@ -94,6 +96,14 @@ def adapt_input(
     if connector == "snmpv3-fixture" or path.name == "p2-network-utilization.json":
         return next(
             iter(SNMPv3FixtureAdapter([path], fixed_clock, kill_flag, stop_file))
+        )
+    if connector == "nas-fixture-adapter" or connector == "nas-fixture":
+        return next(
+            iter(NasFixtureAdapter([path], fixed_clock, kill_flag, stop_file))
+        )
+    if connector == "cctv-fixture-adapter" or connector == "cctv-fixture":
+        return next(
+            iter(CctvFixtureAdapter([path], fixed_clock, kill_flag, stop_file))
         )
     if kill_flag():
         raise KillSwitchEngaged("Phase 2 fixture runner kill switch engaged")

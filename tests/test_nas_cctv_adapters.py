@@ -5,7 +5,7 @@ from connectors.cctv.adapter import CctvFixtureAdapter
 
 class TestNasCctvAdapters(unittest.TestCase):
     def setUp(self):
-        self.fixtures_dir = Path("/home/infra/dcim-core-platform/fixtures/synthetic/events")
+        self.fixtures_dir = Path(__file__).resolve().parent.parent / "fixtures" / "synthetic" / "events"
         self.nas_fixture = self.fixtures_dir / "p2-nas-capacity-test.json"
         self.cctv_fixture = self.fixtures_dir / "p2-cctv-health-test.json"
         
